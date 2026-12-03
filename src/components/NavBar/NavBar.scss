@@ -44,12 +44,30 @@
         &--open {
             display: flex;
             flex-direction: row;
-            justify-content: space-between;
+            //Groups sit side by side when they fit; when the row gets tight,
+            //the second group wraps onto its own line
+            flex-wrap: wrap;
+            column-gap: 1.5rem;
+            row-gap: 0.75rem;
             margin-top: 1rem;
             @include tablet {
                 display: none;
             }
+
+            .nav__link {
+                flex: 1;
+                white-space: nowrap;
+            }
         }
+    }
+
+    &__tabs-group {
+        display: flex;
+        //Grow in proportion to link count so spacing stays even on one line,
+        //and a wrapped group stretches to the full width
+        flex: 1 1 auto;
+        justify-content: space-between;
+        gap: 1.5rem;
     }
 
     &__tabs-tablet {

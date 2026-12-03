@@ -8,6 +8,17 @@ import Close from "../../assets/icons/close.svg";
 import CartContext from "../../context/CartContext";
 import "./NavBar.scss";
 
+const NAV_LINKS = [
+  { label: "Home", to: "/#hero" },
+  { label: "About", to: "/#about" },
+  { label: "Music", to: "/#music" },
+  { label: "Tour", to: "/#tour" },
+  { label: "Merch", to: "/#merch" },
+];
+
+//Mobile menu is split into two rows: first three links on top, the rest below
+const MOBILE_GROUPS = [NAV_LINKS.slice(0, 3), NAV_LINKS.slice(3)];
+
 type NavBarProps = {
   cartOpen: boolean;
   setCartOpen: Dispatch<SetStateAction<boolean>>;
@@ -57,11 +68,9 @@ const NavBar = ({ cartOpen, setCartOpen }: NavBarProps) => {
                 </button>
 
                 <nav className={"nav__tabs-tablet"}>
-                    <Link className='nav__link' to="/#hero">Home</Link>
-                    <Link className='nav__link' to="/#about">About</Link>
-                    <Link className='nav__link' to="/#music">Music</Link>
-                    <Link className='nav__link' to="/#tour">Tour</Link>
-                    <Link className='nav__link' to="/#merch">Merch</Link>
+                    {NAV_LINKS.map(({ label, to }) => (
+                        <Link key={to} className='nav__link' to={to}>{label}</Link>
+                    ))}
                 </nav>
 
                 <div className = "nav__cart">
@@ -72,11 +81,13 @@ const NavBar = ({ cartOpen, setCartOpen }: NavBarProps) => {
             </div>
 
             <nav className={`nav__tabs-mobile ${menuOpen ? "nav__tabs-mobile--open" : ""}`}>
-                <Link className='nav__link' to="/#hero">Home</Link>
-                <Link className='nav__link' to="/#about">About</Link>
-                <Link className='nav__link' to="/#music">Music</Link>
-                <Link className='nav__link' to="/#tour">Tour</Link>
-                <Link className='nav__link' to="/#merch">Merch</Link>
+                {MOBILE_GROUPS.map((group, i) => (
+                    <div key={i} className="nav__tabs-group">
+                        {group.map(({ label, to }) => (
+                            <Link key={to} className='nav__link' to={to}>{label}</Link>
+                        ))}
+                    </div>
+                ))}
             </nav>
         </header>
     );
